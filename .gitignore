@@ -1,0 +1,15 @@
+/build/
+/cmake-build-*/
+/out/
+/CMakeFiles/
+/CMakeCache.txt
+/CMakeUserPresets.json
+/.vs/
+/.vscode/
+/.idea/
+.env
+.env.*
+!.env.example
+*.log
+/sis
+/sis.exe
