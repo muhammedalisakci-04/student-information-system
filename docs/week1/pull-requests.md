@@ -4,9 +4,9 @@ Use these descriptions with actual issue numbers and confirmed test results. Bot
 
 ## Document the project and Week 1 workflow
 
-**Base** `develop`  
-**Head** `feature/week1-planning`  
-**Related issue** Add initial documentation and plan the three project weeks
+- **Base** `develop`
+- **Head** `feature/week1-planning`
+- **Related issue** Add initial documentation and plan the three project weeks
 
 Adds the initial README, MIT license, ignore rules, project plan, issue and PR drafts, and the Week 1 activity note.
 
@@ -16,9 +16,9 @@ Adds the initial README, MIT license, ignore rules, project plan, issue and PR d
 
 ## Add the C++ and Docker starter
 
-**Base** `develop`  
-**Head** `feature/week1-scaffolding`  
-**Related issues** Add the C++ CLI, Dockerfile and Bash script skeletons. Set up repository access and verify the Ubuntu toolchain.
+- **Base** `develop`
+- **Head** `feature/week1-scaffolding`
+- **Related issues** Add the C++ CLI, Dockerfile and Bash script skeletons. Set up repository access and verify the Ubuntu toolchain.
 
 Adds the CMake CLI target, libpqxx build configuration, Dockerfile, and the first start and stop scripts. The CLI help is the Week 1 smoke test.
 

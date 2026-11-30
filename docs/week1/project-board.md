@@ -1,9 +1,9 @@
 # GitHub Projects plan
 
-**Project name** `Student Information System`  
-**Layout** Board grouped by Status with Todo, In Progress and Done  
-**Fields** Status and Week (Week 1, Week 2, Week 3)  
-**Repository milestones** Week 1 Check-in (2 December 2025), Week 2 Check-in (9 December 2025), Final Submission (18 December 2025)
+- **Project name** `Student Information System`
+- **Layout** Board grouped by Status with Todo, In Progress and Done
+- **Fields** Status and Week (Week 1, Week 2, Week 3)
+- **Repository milestones** Week 1 Check-in (2 December 2025), Week 2 Check-in (9 December 2025), Final Submission (18 December 2025)
 
 These dates are from the course schedule. Use actual dates in the activity history and check-in.
 
