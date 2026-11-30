@@ -1,0 +1,43 @@
+name: Week 1 Ubuntu verification
+
+on:
+  push:
+    branches:
+      - feature/week1-ubuntu-check
+
+permissions:
+  contents: read
+
+jobs:
+  week1:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Check out the Week 1 scaffold
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Build with libpqxx
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libpqxx-dev
+          grep '^PRETTY_NAME=' /etc/os-release
+          c++ --version
+          cmake --version
+          pkg-config --modversion libpqxx
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSIS_WITH_LIBPQXX=ON
+          cmake --build build --parallel
+          ./build/sis --help
+      - name: Check Bash and ShellCheck
+        run: |
+          bash -n scripts/start.sh
+          bash -n scripts/stop.sh
+          shellcheck --version
+          shellcheck scripts/start.sh scripts/stop.sh
+      - name: Run the Week 1 Docker smoke checks
+        run: |
+          docker version --format 'Docker client {{.Client.Version}}, server {{.Server.Version}}'
+          ./scripts/start.sh --help
+          ./scripts/start.sh --help
+          ./scripts/stop.sh
+          test -z "$(docker ps -a --filter ancestor=sis-project-app:dev --format '{{.ID}}')"
