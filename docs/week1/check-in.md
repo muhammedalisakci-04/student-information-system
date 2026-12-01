@@ -4,15 +4,15 @@
 - **Project** Student Information System with Docker Containers
 - **Scheduled project week** 25 November–1 December 2026
 - **Scheduled check-in** 2 December 2026
-- **Date of this record** 30 November 2026
+- **Date of this record** 1 December 2026
 
 | Week 1 requirement | Status and evidence |
 | --- | --- |
-| GitHub repository with `main` and `develop` | The repository is private and was initialized under the official school GitHub account. The two starter branches and both feature branches are available. [Repository](https://github.com/muhammedalisakci-04/student-information-system) · [Branches](https://github.com/muhammedalisakci-04/student-information-system/branches) |
+| GitHub repository with `main` and `develop` | The repository is public and was initialized under the official school GitHub account. The planning and scaffold pull requests target `develop`. [Repository](https://github.com/muhammedalisakci-04/student-information-system) · [Branches](https://github.com/muhammedalisakci-04/student-information-system/branches) |
 | Minimum of 5 commits | The two Week 1 PRs exceed the minimum. |
-| Minimum of 3 issues and 2 PRs | Issues [#1](https://github.com/muhammedalisakci-04/student-information-system/issues/1), [#2](https://github.com/muhammedalisakci-04/student-information-system/issues/2) and [#3](https://github.com/muhammedalisakci-04/student-information-system/issues/3) track Week 1 work. PRs [#4](https://github.com/muhammedalisakci-04/student-information-system/pull/4) and [#5](https://github.com/muhammedalisakci-04/student-information-system/pull/5) target `develop` and are open for the student's self-review. |
+| Minimum of 3 issues and 2 PRs | Issues [#1](https://github.com/muhammedalisakci-04/student-information-system/issues/1), [#2](https://github.com/muhammedalisakci-04/student-information-system/issues/2) and [#3](https://github.com/muhammedalisakci-04/student-information-system/issues/3) track Week 1 work. PRs [#4](https://github.com/muhammedalisakci-04/student-information-system/pull/4) and [#5](https://github.com/muhammedalisakci-04/student-information-system/pull/5) target `develop`. The student confirmed self-review of the planning and scaffold changes on 1 December 2026. |
 | GitHub Projects plan | The board has three Week 1 issues and six planned items for Weeks 2 and 3. The three milestones use the corrected 2026 course dates. The issues and PRs are assigned to the Week 1 milestone. [Project board](https://github.com/users/muhammedalisakci-04/projects/1) · [Milestones](https://github.com/muhammedalisakci-04/student-information-system/milestones) |
-| Weekly progress note | This report is in the planning PR. The current GitHub plan requires a public repository or a plan upgrade to enable Wiki access on this repository. |
+| Weekly progress note | The Week 1 progress note was published on 1 December 2026. [GitHub Wiki](https://github.com/muhammedalisakci-04/student-information-system/wiki) |
 | Initial README, LICENSE and .gitignore | Included in the planning PR, with Ubuntu setup commands, a CMake build guide and an MIT license. |
 | Docker Hub account with school email | The student shared Docker account settings confirming that the official school email is verified for `muhammedalisakci`. The first image is planned for Week 2. |
 | Ubuntu, Docker, C++ compiler and libpqxx ready | The local `SIS Week 1 Ubuntu` VirtualBox machine is configured. The libpqxx-enabled Release build and a Docker container smoke check passed locally. The GitHub Ubuntu 24.04 run also passed. [Verification run](https://github.com/muhammedalisakci-04/student-information-system/actions/runs/46477558400) |
