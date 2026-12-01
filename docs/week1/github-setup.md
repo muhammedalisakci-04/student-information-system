@@ -9,7 +9,7 @@ git -C sis-working switch preview/week1
 git -C sis-working branch --list
 ```
 
-The six feature commits were prepared with Codex and carry its attribution. Configure your own name and verified GitHub email for your subsequent contributions.
+Configure your Git name and verified GitHub email before making subsequent contributions.
 
 ## Repository and pull requests
 
