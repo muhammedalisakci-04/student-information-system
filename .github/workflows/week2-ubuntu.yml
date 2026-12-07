@@ -1,7 +1,7 @@
 name: Week 2 Docker verification
 on:
   push:
-    branches: [feature/week2-ubuntu-check]
+    branches: [feature/week2-ubuntu-verify]
 permissions:
   contents: read
 jobs:
