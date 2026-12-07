@@ -51,7 +51,7 @@ Run `bash tests/docker-smoke.sh` to check a test stack with separate container, 
 
 Copy `.env.example` to `.env` if you want to change a default. Write literal values after `=` without quotes. Exported shell variables take precedence. When `POSTGRES_PASSWORD` is blank, the first start generates a password in `.env.password.<stack>`. Keep that file if you plan to reuse the database volume. PostgreSQL uses the user, password and database settings when initializing an empty volume.
 
-Use a different `SIS_STACK` to run a separate copy. The default is `sis`, giving `sis-postgres`, `sis-app`, `sis-network` and `sis-data`. The default local application tag is `sis-project-app:dev`. The official `postgres:latest` image can change major versions. Plan a PostgreSQL upgrade before moving an existing volume to a different major version.
+Use a different `SIS_STACK` to run a separate copy. The default is `sis`, giving `sis-postgres`, `sis-app`, `sis-network` and `sis-data`. The default local application tag is `sis-project-app:dev`. Startup mounts the volume at the data path declared by the official PostgreSQL image. The default `postgres:latest` tag can change major versions. Plan a PostgreSQL upgrade before moving an existing volume to a different major version.
 
 ### Docker Hub
 
