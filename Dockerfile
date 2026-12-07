@@ -1,4 +1,4 @@
-FROM ubuntu:24.04
+FROM ubuntu:24.04 AS build
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -13,6 +13,16 @@ COPY src/ src/
 RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSIS_WITH_LIBPQXX=ON \
     && cmake --build build --parallel
 
+FROM ubuntu:24.04 AS runtime
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libpqxx-7.8t64 postgresql-client \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 65532 sis \
+    && useradd --uid 65532 --gid sis --no-create-home --shell /usr/sbin/nologin sis
+
+COPY --from=build /opt/sis/build/sis /usr/local/bin/sis
+
 USER 65532:65532
-ENTRYPOINT ["/opt/sis/build/sis"]
+ENTRYPOINT ["/usr/local/bin/sis"]
 CMD ["--help"]
