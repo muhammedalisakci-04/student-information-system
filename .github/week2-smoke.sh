@@ -21,7 +21,7 @@ for script in scripts/*.sh; do
 done
 shellcheck scripts/*.sh
 echo 'PASS Bash syntax and ShellCheck'
-./scripts/status.sh | grep -F "network $SIS_STACK-network: absent"
+./scripts/status.sh | grep -E "network[[:space:]]+$SIS_STACK-network: absent"
 
 ./scripts/start.sh
 app_id=$(docker inspect --format '{{.Id}}' "$SIS_STACK-app")
