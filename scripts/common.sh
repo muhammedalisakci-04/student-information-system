@@ -35,10 +35,14 @@ init_stack() {
     [[ "$SIS_STACK" =~ ^[a-z0-9][a-z0-9-]{0,39}$ ]] ||
         fail 'SIS_STACK must have 1–40 lowercase letters, digits or hyphens and start with a letter or digit.'
 
-    NETWORK_NAME="$SIS_STACK-network"
-    VOLUME_NAME="$SIS_STACK-data"
-    DB_CONTAINER="$SIS_STACK-postgres"
-    APP_CONTAINER="$SIS_STACK-app"
+    # The entrypoint scripts read these names after sourcing this file.
+    # shellcheck disable=SC2034
+    {
+        NETWORK_NAME="$SIS_STACK-network"
+        VOLUME_NAME="$SIS_STACK-data"
+        DB_CONTAINER="$SIS_STACK-postgres"
+        APP_CONTAINER="$SIS_STACK-app"
+    }
     STACK_LABEL='org.sis-project.stack'
 
     command -v docker >/dev/null 2>&1 || fail 'Docker CLI is required. See README.md for setup.'
