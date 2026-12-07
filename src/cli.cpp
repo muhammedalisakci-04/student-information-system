@@ -11,7 +11,7 @@ int run_cli(int argc, char* argv[]) {
          (std::string_view{argv[1]} == "--help" || std::string_view{argv[1]} == "-h"))) {
         std::cout << "Student Information System\n"
                   << "Usage: sis [--help|-h]\n"
-                  << "Week 1 starter. Student commands will be added in Week 3.\n";
+                  << "Week 2 CLI scaffold. Student commands will be added in Week 3.\n";
         return 0;
     }
 
