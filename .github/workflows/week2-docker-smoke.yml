@@ -1,0 +1,14 @@
+name: Week 2 orchestration smoke check
+on: [push]
+permissions:
+  contents: read
+jobs:
+  docker-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check syntax, readiness, isolation, and volume persistence
+        run: |
+          bash .github/week2-smoke.sh
+          bash tests/docker-smoke.sh
