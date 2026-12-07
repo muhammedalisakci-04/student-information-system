@@ -97,11 +97,20 @@ if resource_exists container "$DB_CONTAINER"; then
         started_db=true
     fi
 else
+    if ! docker image inspect -- "$POSTGRES_IMAGE" >/dev/null 2>&1; then
+        docker pull -- "$POSTGRES_IMAGE"
+    fi
+    postgres_mount=$(docker image inspect \
+        --format '{{range $path, $_ := .Config.Volumes}}{{println $path}}{{end}}' -- "$POSTGRES_IMAGE")
+    case "$postgres_mount" in
+        /var/lib/postgresql|/var/lib/postgresql/data) ;;
+        *) fail 'Use an official PostgreSQL image with a supported data volume path.' ;;
+    esac
     docker container create --name "$DB_CONTAINER" --network "$NETWORK_NAME" \
         --label "$STACK_LABEL=$SIS_STACK" \
-        --mount "type=volume,source=$VOLUME_NAME,target=/var/lib/postgresql" \
+        --mount "type=volume,source=$VOLUME_NAME,target=$postgres_mount" \
         --env POSTGRES_USER --env POSTGRES_DB --env POSTGRES_PASSWORD \
-        "$POSTGRES_IMAGE" >/dev/null
+        -- "$POSTGRES_IMAGE" >/dev/null
     new_db=true
     docker container start "$DB_CONTAINER" >/dev/null
 fi
