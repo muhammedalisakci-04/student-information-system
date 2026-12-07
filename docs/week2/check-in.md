@@ -22,7 +22,8 @@ On a running stack, status lists both containers, the internal bridge and the na
 
 - Ubuntu 24.04 release build passed with CMake 3.28.3, GCC 13.3 and libpqxx 7.8.1. The CLI returned help successfully and rejected an unsupported option with exit status 2.
 - Bash syntax checks and `shellcheck scripts/*.sh` passed. Configuration checks covered CRLF files, shell overrides, literal values and unknown keys.
-- The Docker lifecycle check uses Docker Engine 29.1.3. The full run and public image verification are in progress.
+- The Ubuntu runner passed the full lifecycle on the default official PostgreSQL image. Two start calls reused both container IDs. The application reached PostgreSQL on the internal bridge, with no database port published to the host. An inserted marker survived stop and restart. The check also verified non-root execution, bad-credential handling and cleanup after a failed first start. [Ubuntu Docker run](https://github.com/muhammedalisakci-04/student-information-system/actions/runs/47903350170)
+- A focused mock verified the named-volume mount for both official PostgreSQL data paths, including the older PostgreSQL 17 path.
 
 ## Project activity
 
@@ -30,6 +31,6 @@ The [Week 2 milestone](https://github.com/muhammedalisakci-04/student-informatio
 
 The four changes are open for self-review. [Application image](https://github.com/muhammedalisakci-04/student-information-system/pull/10) · [Stack startup](https://github.com/muhammedalisakci-04/student-information-system/pull/12) · [Stop and status](https://github.com/muhammedalisakci-04/student-information-system/pull/11) · [Smoke check and documentation](https://github.com/muhammedalisakci-04/student-information-system/pull/13)
 
-The initial image tag is `muhammedalisakci/sis-project-app:v0.2.0`. Public access is pending Docker Hub authorization and a push. [Docker Hub tags](https://hub.docker.com/r/muhammedalisakci/sis-project-app/tags)
+The initial image tag is `muhammedalisakci/sis-project-app:v0.2.0`. The image built successfully on Ubuntu. Publication is pending Docker Hub device approval and a push. [Docker Hub tags](https://hub.docker.com/r/muhammedalisakci/sis-project-app/tags)
 
 Student CRUD, transaction handling, the final test suite and CI are scheduled for Week 3.
