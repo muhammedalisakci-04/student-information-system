@@ -55,7 +55,12 @@ Use a different `SIS_STACK` to run a separate copy. The default is `sis`, giving
 
 ### Docker Hub
 
-The initial application image is tracked as `muhammedalisakci/sis-project-app:v0.2.0`. See the [Docker Hub repository](https://hub.docker.com/r/muhammedalisakci/sis-project-app/tags) and the [Week 2 check-in](docs/week2/check-in.md) for its publication status.
+The Week 2 application image is public for `linux/amd64`. The `v0.2.0` and `latest` tags resolve to the same image. [Docker Hub tags](https://hub.docker.com/r/muhammedalisakci/sis-project-app/tags)
+
+```bash
+docker pull muhammedalisakci/sis-project-app:v0.2.0
+docker run --rm muhammedalisakci/sis-project-app:v0.2.0 --help
+```
 
 ## Build the CLI without Docker
 
