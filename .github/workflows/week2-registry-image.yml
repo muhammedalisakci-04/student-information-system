@@ -1,0 +1,31 @@
+name: Prepare Week 2 registry image
+on:
+  push:
+    branches: [feature/week2-registry-image]
+permissions:
+  contents: read
+jobs:
+  app-image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify the image
+        run: |
+          docker build --tag sis-week2-verify:local .
+          test "$(docker run --rm --entrypoint /usr/bin/id sis-week2-verify:local -u)" = 65532
+          docker run --rm sis-week2-verify:local --help
+      - name: Export the verified image
+        run: |
+          docker image save sis-week2-verify:local | gzip -1 > sis-week2.tar.gz
+          sha256sum sis-week2.tar.gz > sis-week2.sha256
+          docker image inspect --format '{{.Id}}' sis-week2-verify:local > sis-week2-image-id.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sis-week2-image
+          path: |
+            sis-week2.tar.gz
+            sis-week2.sha256
+            sis-week2-image-id.txt
+          compression-level: 0
+          retention-days: 1
