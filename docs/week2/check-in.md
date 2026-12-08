@@ -29,7 +29,7 @@ On a running stack, status lists both containers, the internal bridge and the na
 
 The [Week 2 milestone](https://github.com/muhammedalisakci-04/student-information-system/milestone/2) tracks the runtime image, startup, shutdown and status, and the first publication. The [project board](https://github.com/users/muhammedalisakci-04/projects/1/views/1) tracks the current work. The [Week 2 Wiki note](https://github.com/muhammedalisakci-04/student-information-system/wiki/Week-2-progress) is publicly available.
 
-The four changes are open for self-review. [Application image](https://github.com/muhammedalisakci-04/student-information-system/pull/10) · [Stack startup](https://github.com/muhammedalisakci-04/student-information-system/pull/12) · [Stop and status](https://github.com/muhammedalisakci-04/student-information-system/pull/11) · [Smoke check and documentation](https://github.com/muhammedalisakci-04/student-information-system/pull/13)
+The runtime image, startup, and shutdown changes are integrated into `develop`. Each PR contains its verification results and a self-review checklist. [Application image](https://github.com/muhammedalisakci-04/student-information-system/pull/10) · [Stack startup](https://github.com/muhammedalisakci-04/student-information-system/pull/12) · [Stop and status](https://github.com/muhammedalisakci-04/student-information-system/pull/11) · [Smoke check and documentation](https://github.com/muhammedalisakci-04/student-information-system/pull/13)
 
 The initial image tag is `muhammedalisakci/sis-project-app:v0.2.0`. The image built successfully on Ubuntu. Publication is pending Docker Hub device approval and a push. [Docker Hub tags](https://hub.docker.com/r/muhammedalisakci/sis-project-app/tags)
 
