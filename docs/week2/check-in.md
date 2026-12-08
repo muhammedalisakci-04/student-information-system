@@ -31,6 +31,6 @@ The [Week 2 milestone](https://github.com/muhammedalisakci-04/student-informatio
 
 The runtime image, startup, and shutdown changes are integrated into `develop`. Each PR contains its verification results and a self-review checklist. [Application image](https://github.com/muhammedalisakci-04/student-information-system/pull/10) · [Stack startup](https://github.com/muhammedalisakci-04/student-information-system/pull/12) · [Stop and status](https://github.com/muhammedalisakci-04/student-information-system/pull/11) · [Smoke check and documentation](https://github.com/muhammedalisakci-04/student-information-system/pull/13)
 
-The initial image tag is `muhammedalisakci/sis-project-app:v0.2.0`. The image built successfully on Ubuntu. Publication is pending Docker Hub device approval and a push. [Docker Hub tags](https://hub.docker.com/r/muhammedalisakci/sis-project-app/tags)
+The Ubuntu application image was published on 8 December 2026 as `muhammedalisakci/sis-project-app:v0.2.0` and `muhammedalisakci/sis-project-app:latest`. Anonymous registry access was verified for both tags. They resolve to the same `linux/amd64` image with digest `sha256:4d8cc2decc5526cdd672b9db36a42cc9ee6651d8608d0b0d9197984c1fcef622`. [Docker Hub tags](https://hub.docker.com/r/muhammedalisakci/sis-project-app/tags)
 
 Student CRUD, transaction handling, the final test suite and CI are scheduled for Week 3.
