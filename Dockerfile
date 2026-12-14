@@ -10,7 +10,7 @@ COPY CMakeLists.txt ./
 COPY include/ include/
 COPY src/ src/
 
-RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSIS_WITH_LIBPQXX=ON \
+RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSIS_WITH_LIBPQXX=ON -DBUILD_TESTING=OFF \
     && cmake --build build --parallel
 
 FROM ubuntu:24.04 AS runtime
