@@ -154,5 +154,8 @@ probe=$(docker exec --env PGCONNECT_TIMEOUT=5 "${app_env[@]}" "$APP_CONTAINER" p
 [[ "$probe" == 1 ]] || fail 'The application container did not receive the expected PostgreSQL probe result.'
 printf 'PostgreSQL is reachable from %s on %s.\n' "$APP_CONTAINER" "$NETWORK_NAME"
 
+docker exec "${app_env[@]}" "$APP_CONTAINER" /usr/local/bin/sis init >/dev/null ||
+    fail 'Could not initialize the PostgreSQL schema.'
+
 trap - EXIT INT TERM
 docker exec "${app_env[@]}" "$APP_CONTAINER" /usr/local/bin/sis "$@"
