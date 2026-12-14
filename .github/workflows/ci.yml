@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build and lint dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake pkg-config libpqxx-dev shellcheck
+
+      - name: Check Bash scripts
+        run: |
+          for script in scripts/*.sh tests/*.sh; do
+            bash -n "$script"
+          done
+          shellcheck scripts/*.sh tests/*.sh
+
+      - name: Build and run unit tests
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSIS_WITH_LIBPQXX=ON -DBUILD_TESTING=ON
+          cmake --build build --parallel
+          ctest --test-dir build --output-on-failure
+
+      - name: Run Docker orchestration tests
+        run: bash tests/docker-smoke.sh
+
+      - name: Run CLI and PostgreSQL integration tests
+        run: bash tests/cli-integration.sh
+
+      - name: Export release image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feature/week3-final'
+        run: |
+          docker build -t sis-project-app:ci .
+          docker run --network none --rm sis-project-app:ci --help
+          test "$(docker run --network none --rm --entrypoint /usr/bin/id sis-project-app:ci -u)" = 65532
+          docker save sis-project-app:ci | gzip -1 > sis-v1.0.tar.gz
+          sha256sum sis-v1.0.tar.gz > sis-v1.0.tar.gz.sha256
+
+      - name: Upload release image archive
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feature/week3-final'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sis-v1.0-linux-amd64
+          path: |
+            sis-v1.0.tar.gz
+            sis-v1.0.tar.gz.sha256
+          if-no-files-found: error
+          retention-days: 1
