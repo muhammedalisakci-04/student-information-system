@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# shellcheck source=scripts/common.sh
+source "$(dirname -- "${BASH_SOURCE[0]}")/scripts/common.sh"
+init_stack
+if ! resource_exists container "$APP_CONTAINER"; then
+    fail "Run ./scripts/start.sh to start stack $SIS_STACK."
+fi
+assert_owned container "$APP_CONTAINER"
+exec docker exec "$APP_CONTAINER" sis "$@"
