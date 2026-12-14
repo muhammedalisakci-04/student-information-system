@@ -11,7 +11,7 @@ POSTGRES_USER=${POSTGRES_USER:-sis}
 POSTGRES_DB=${POSTGRES_DB:-sis}
 POSTGRES_IMAGE=${POSTGRES_IMAGE:-postgres:latest}
 SIS_IMAGE=${SIS_IMAGE:-sis-project-app:dev}
-SIS_DB_WAIT_SECONDS=${SIS_DB_WAIT_SECONDS:-60}
+SIS_DB_WAIT_SECONDS=${SIS_DB_WAIT_SECONDS:-300}
 
 [[ "$POSTGRES_USER" =~ ^[A-Za-z_][A-Za-z0-9_]{0,62}$ &&
     "$POSTGRES_DB" =~ ^[A-Za-z_][A-Za-z0-9_]{0,62}$ ]] ||
@@ -153,6 +153,9 @@ probe=$(docker exec --env PGCONNECT_TIMEOUT=5 "${app_env[@]}" "$APP_CONTAINER" p
     fail 'The application container could not connect to PostgreSQL. Check the database settings for the existing volume.'
 [[ "$probe" == 1 ]] || fail 'The application container did not receive the expected PostgreSQL probe result.'
 printf 'PostgreSQL is reachable from %s on %s.\n' "$APP_CONTAINER" "$NETWORK_NAME"
+
+docker exec "${app_env[@]}" "$APP_CONTAINER" /usr/local/bin/sis init >/dev/null ||
+    fail 'Could not initialize the PostgreSQL schema.'
 
 trap - EXIT INT TERM
 docker exec "${app_env[@]}" "$APP_CONTAINER" /usr/local/bin/sis "$@"

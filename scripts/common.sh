@@ -19,7 +19,7 @@ load_env() {
         key=${BASH_REMATCH[1]}
         value=${BASH_REMATCH[2]}
         case "$key" in
-            SIS_STACK|SIS_IMAGE|POSTGRES_IMAGE|POSTGRES_USER|POSTGRES_DB|POSTGRES_PASSWORD|SIS_DB_WAIT_SECONDS) ;;
+            SIS_STACK|SIS_IMAGE|POSTGRES_IMAGE|POSTGRES_USER|POSTGRES_DB|POSTGRES_PASSWORD|SIS_DB_WAIT_SECONDS|SIS_PUBLISH_IMAGE|SIS_RELEASE_TAG|SIS_RELEASE_IMAGE) ;;
             *) fail "Unknown .env setting: $key." ;;
         esac
         if [[ ! -v "$key" ]]; then
@@ -28,9 +28,19 @@ load_env() {
     done < "$env_file"
 }
 
-init_stack() {
+init_project() {
     PROJECT_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
     load_env
+}
+
+require_docker() {
+    command -v docker >/dev/null 2>&1 || fail 'Docker CLI is required. See README.md for setup.'
+    docker info --format '{{.ServerVersion}}' >/dev/null 2>&1 ||
+        fail 'Docker daemon is unavailable. Check its status and permissions.'
+}
+
+init_stack() {
+    init_project
     SIS_STACK=${SIS_STACK:-sis}
     [[ "$SIS_STACK" =~ ^[a-z0-9][a-z0-9-]{0,39}$ ]] ||
         fail 'SIS_STACK must have 1–40 lowercase letters, digits or hyphens and start with a letter or digit.'
@@ -45,16 +55,18 @@ init_stack() {
     }
     STACK_LABEL='org.sis-project.stack'
 
-    command -v docker >/dev/null 2>&1 || fail 'Docker CLI is required. See README.md for setup.'
-    docker info --format '{{.ServerVersion}}' >/dev/null 2>&1 ||
-        fail 'Docker daemon is unavailable. Check its status and permissions.'
+    require_docker
 }
 
 lock_stack() {
-    local lock_dir="${XDG_RUNTIME_DIR:-$HOME/.cache}/sis-project"
+    lock_resource "$SIS_STACK"
+}
+
+lock_resource() {
+    local name=$1 lock_dir="${XDG_RUNTIME_DIR:-$HOME/.cache}/sis-project"
     (umask 077 && mkdir -p -- "$lock_dir")
-    exec {STACK_LOCK}>"$lock_dir/$SIS_STACK.lock"
-    flock --exclusive "$STACK_LOCK"
+    exec {RESOURCE_LOCK}>"$lock_dir/$name.lock"
+    flock --exclusive "$RESOURCE_LOCK"
 }
 
 resource_exists() {
@@ -70,4 +82,46 @@ assert_owned() {
     label=$(docker "$kind" inspect --format "$format" -- "$name")
     [[ "$label" == "$SIS_STACK" ]] ||
         fail "$kind $name belongs to another project. Choose a different SIS_STACK."
+}
+
+stop_stack() {
+    local remove_data=$1 name container_id running network_id='' remove_volume=false
+    local -a container_ids=()
+
+    # Check all labels before changing resources. Use the inspected IDs for
+    # containers and the network so a reused name cannot select a new resource.
+    for name in "$APP_CONTAINER" "$DB_CONTAINER"; do
+        if resource_exists container "$name"; then
+            container_id="$(docker container inspect --format '{{.Id}}' -- "$name")"
+            assert_owned container "$container_id"
+            container_ids+=("$container_id")
+        fi
+    done
+
+    if resource_exists network "$NETWORK_NAME"; then
+        network_id="$(docker network inspect --format '{{.Id}}' -- "$NETWORK_NAME")"
+        assert_owned network "$network_id"
+    fi
+
+    if [[ "$remove_data" == yes ]] && resource_exists volume "$VOLUME_NAME"; then
+        assert_owned volume "$VOLUME_NAME"
+        remove_volume=true
+    fi
+
+    for container_id in "${container_ids[@]}"; do
+        running="$(docker container inspect --format '{{.State.Running}}' -- "$container_id")"
+        if [[ "$running" == true ]]; then
+            docker container stop -- "$container_id" >/dev/null
+        fi
+        docker container rm --volumes -- "$container_id" >/dev/null
+    done
+
+    if [[ -n "$network_id" ]]; then
+        docker network rm -- "$network_id" >/dev/null
+    fi
+
+    if "$remove_volume"; then
+        assert_owned volume "$VOLUME_NAME"
+        docker volume rm -- "$VOLUME_NAME" >/dev/null
+    fi
 }

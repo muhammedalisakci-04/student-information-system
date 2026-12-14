@@ -8,7 +8,7 @@ export SIS_STACK="sis-smoke-$suffix"
 export SIS_IMAGE="sis-project-app:smoke-$suffix"
 export POSTGRES_IMAGE=postgres:latest POSTGRES_USER=sis POSTGRES_DB=sis
 POSTGRES_PASSWORD=$(od -An -N 24 -tx1 /dev/urandom | tr -d ' \n')
-export POSTGRES_PASSWORD SIS_DB_WAIT_SECONDS=60
+export POSTGRES_PASSWORD
 
 cleanup() {
     ./scripts/stop.sh >/dev/null 2>&1 || true
