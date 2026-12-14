@@ -1,6 +1,6 @@
 # Student Information System manual
 
-Run `./scripts/start.sh` from the project root. The application container is `sis-app` on the default stack. Replace `sis` with your own stack prefix if you changed `SIS_STACK`.
+Run `./scripts/start.sh` from the project root. Use `./sis list` to list students on the selected stack. The `./sis` launcher accepts the same options as `docker exec sis-app sis` and reads the stack name from the environment or `.env`. The examples below show the full Docker commands on the default stack.
 
 | Operation | Command |
 | --- | --- |

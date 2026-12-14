@@ -11,5 +11,4 @@
 .env.*
 !.env.example
 *.log
-/sis
 /sis.exe

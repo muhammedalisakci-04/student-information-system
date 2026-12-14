@@ -11,7 +11,7 @@ cd student-information-system
 docker exec sis-app sis list
 ```
 
-The first start downloads the official PostgreSQL and Ubuntu images and builds the application image. Wait for the database connection and the CLI help before running commands. If an extracted ZIP did not preserve executable permissions, run `chmod +x scripts/*.sh` from the project root.
+The first start downloads the official PostgreSQL and Ubuntu images and builds the application image. Wait for the database connection and the CLI help before running commands. If an extracted ZIP did not preserve executable permissions, run `chmod +x sis scripts/*.sh` from the project root before starting.
 
 ## Local configuration
 
@@ -24,7 +24,7 @@ Copy `.env.example` to `.env` to change the default values. Enter literal values
 | `POSTGRES_IMAGE` | `postgres:latest`. Use an official PostgreSQL image. |
 | `POSTGRES_USER` and `POSTGRES_DB` | `sis`. Used when creating a new database. |
 | `POSTGRES_PASSWORD` | Blank generates a local password in `.env.password.<stack>`. Keep the file private. |
-| `SIS_DB_WAIT_SECONDS` | `60`. Database startup timeout in seconds. |
+| `SIS_DB_WAIT_SECONDS` | `300`. Maximum wait in seconds for the database to accept connections. Startup continues as soon as PostgreSQL is ready. |
 
 A PostgreSQL volume retains the database version and credentials used at initialization. Keep the password file and use the same PostgreSQL major version when reusing a volume. Plan a PostgreSQL upgrade before changing the major version on existing data.
 

@@ -10,10 +10,10 @@ Use Ubuntu 24.04 with Docker Engine. See the [installation guide](INSTALL.md) fo
 
 ```bash
 ./scripts/start.sh
-docker exec sis-app sis add --id 1001 --name Ali --surname Yilmaz --dept CSE --email ali@example.edu
-docker exec sis-app sis list
-docker exec sis-app sis update --id 1001 --email ali.updated@example.edu
-docker exec sis-app sis delete --id 1001
+./sis add --id 1001 --name Ali --surname Yilmaz --dept CSE --email ali@example.edu
+./sis list
+./sis update --id 1001 --email ali.updated@example.edu
+./sis delete --id 1001
 ./scripts/status.sh
 ./scripts/stop.sh
 ```
@@ -26,7 +26,7 @@ The default stack name is `sis`. The named volume survives `stop.sh`, and a seco
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
 ctest --test-dir build --output-on-failure
-shellcheck scripts/*.sh tests/*.sh
+shellcheck sis scripts/*.sh tests/*.sh docs/presentation/demo.sh
 bash tests/docker-smoke.sh
 bash tests/cli-integration.sh
 ```

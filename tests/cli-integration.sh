@@ -8,7 +8,7 @@ export SIS_STACK="sis-cli-$suffix"
 export SIS_IMAGE="sis-project-app:cli-$suffix"
 export POSTGRES_IMAGE=postgres:latest POSTGRES_USER=sis POSTGRES_DB=sis
 POSTGRES_PASSWORD=$(od -An -N 24 -tx1 /dev/urandom | tr -d ' \n')
-export POSTGRES_PASSWORD SIS_DB_WAIT_SECONDS=90
+export POSTGRES_PASSWORD
 output=$(mktemp)
 
 cleanup() {
@@ -21,7 +21,7 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 
 sis() {
-    docker exec "$SIS_STACK-app" sis "$@"
+    ./sis "$@"
 }
 
 expect_status() {
@@ -62,9 +62,9 @@ expect_status 4 add --id 1001 --name Ada --surname Demir --dept CSE --email ada@
 test "$(sis list)" = "$header"$'\n'"$first"$'\n'"$second"
 pass 'duplicate ID leaves existing data intact'
 
-expect_status 4 add --id 1003 --name Ada --surname Demir --dept CSE --email ali@example.edu
+expect_status 4 add --id 1003 --name Ada --surname Demir --dept CSE --email ALI@example.edu
 test "$(sis list)" = "$header"$'\n'"$first"$'\n'"$second"
-pass 'duplicate email leaves existing data intact'
+pass 'case-insensitive email conflict leaves existing data intact'
 
 sis update --id 1001 --dept 'Systems Engineering' --email ali.updated@example.edu
 test "$(sis list)" = "$header"$'\n'"$changed"$'\n'"$second"
