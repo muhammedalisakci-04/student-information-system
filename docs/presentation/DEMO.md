@@ -6,7 +6,7 @@ The demonstration uses a fictional student record in a dedicated Ubuntu lab envi
 
 - Verify that Docker Engine is running with `docker info`.
 - Run `./scripts/start.sh` ahead of the presentation if you need to cache the images. Leave the database volume available for the persistence check.
-- Confirm the use of a disposable demo database before running the manual commands. The example record uses ID `90226` and `ada.demo@example.com`.
+- Use a disposable database. The demo uses IDs `90226` and `90227` and the addresses `ada.demo@example.com` and `ece.demo@example.com`. Verify that both IDs and addresses are free before starting.
 
 ## Start and inspect
 
@@ -38,7 +38,20 @@ docker exec sis-app sis add --id 90226 --name Ava --surname Duplicate \
 docker exec sis-app sis list
 ```
 
-The duplicate ID command should return a nonzero exit code and report an error. The listing should still show Ada Demo in Robotics. Explain how transaction rollback preserves the previously committed row.
+The duplicate ID command returns status 4. PostgreSQL skips the insert with `ON CONFLICT (id) DO NOTHING`. The listing still shows Ada Demo in Robotics.
+
+## Demonstrate rollback
+
+```bash
+./sis add --id 90227 --name Ece --surname Demo --dept Physics --email ece.demo@example.com
+./sis list
+./sis update --id 90226 --dept Mathematics --email ece.demo@example.com
+echo "$?"
+./sis list
+./sis delete --id 90227
+```
+
+The second student owns the requested address. The unique index rejects the update and the CLI returns 4. The transaction rolls back both changes. Show that Ada still has department `Robotics` and email `ada.demo@example.com` before removing the second example student.
 
 ## Restart and verify persistence
 
@@ -64,7 +77,7 @@ Confirm that ID `90226` is absent. Show the difference between stopping the stac
 
 ## Show test and release evidence
 
-Open the GitHub Actions run for the version being demonstrated. Show the CTest and Docker shell integration steps and report the status the run displays. Open the Docker Hub tag page and show `v1.0` when it is available.
+Open the GitHub Actions run for the version being demonstrated. Show CTest, the Docker integration checks and the demo rehearsal. Open the Docker Hub tag page and compare `v1.0` and `latest`.
 
 - [GitHub Actions](https://github.com/muhammedalisakci-04/student-information-system/actions)
 - [Docker Hub tags](https://hub.docker.com/r/muhammedalisakci/sis-project-app/tags)

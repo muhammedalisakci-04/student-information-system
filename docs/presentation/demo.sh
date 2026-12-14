@@ -49,15 +49,25 @@ printf '%s\n' "$listing"
 grep -Fq 'Robotics' <<<"$listing"
 
 printf '\nChecking a duplicate ID error\n'
-if docker exec "$app" sis add --id 90226 --name Ava --surname Duplicate \
-    --dept Mathematics --email ava.demo@example.com; then
-    printf 'The duplicate insert unexpectedly succeeded.\n' >&2
-    exit 1
-fi
+status=0
+docker exec "$app" sis add --id 90226 --name Ava --surname Duplicate \
+    --dept Mathematics --email ava.demo@example.com || status=$?
+test "$status" -eq 4
 if [[ "$(docker exec "$app" sis list)" != "$listing" ]]; then
     printf 'The failed write changed the listing.\n' >&2
     exit 1
 fi
+
+printf '\nChecking rollback when another student owns the requested email\n'
+./sis add --id 90227 --name Ece --surname Demo --dept Physics --email ece.demo@example.com
+before=$(./sis list)
+status=0
+./sis update --id 90226 --dept Mathematics --email ece.demo@example.com || status=$?
+test "$status" -eq 4
+after=$(./sis list)
+printf '%s\n' "$after"
+test "$before" = "$after"
+./sis delete --id 90227
 
 printf '\nRepeating start and checking restart persistence\n'
 ./scripts/start.sh

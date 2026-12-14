@@ -18,7 +18,7 @@ The statement holds the SQL structure. Values for student IDs, names, department
 
 ## How do transactions handle a failed write?
 
-The application commits after a successful write. If execution fails before commit, the transaction unwinds and rolls back. The CLI reports the error and exits with a nonzero status. A duplicate ID followed by `list` is a useful live check.
+Try updating a department and assigning an email already used by a second student in the same command. PostgreSQL rejects the update. The uncommitted `pqxx::work` rolls back as the exception unwinds, and the CLI returns 4. Both fields keep their previous values. A duplicate ID on insert also returns 4 because `ON CONFLICT (id) DO NOTHING` skips the row.
 
 ## How does a partial update work?
 
@@ -38,4 +38,4 @@ CTest runs the compiled test targets. The shell integration checks run the proje
 
 ## Which parts are shown live?
 
-Start with the stack status and add one fictional record. List it, update its department, and demonstrate a duplicate-ID error. Show that a stop and start cycle preserves the record. Finish by deleting it and confirming the deletion in a listing.
+Start with the stack status and add one fictional record. List it, update its department, and demonstrate a duplicate ID. Add a second student to demonstrate rollback on an email conflict, then remove that second student. Show that a stop and start cycle preserves the first record. Finish by deleting it and confirming the deletion in a listing.
